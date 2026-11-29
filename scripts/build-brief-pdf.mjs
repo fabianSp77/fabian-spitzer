@@ -8,7 +8,7 @@
  *   /Fabian_Spitzer_Brief.pdf      (DE)  Brief only, 1 page
  *   /Fabian_Spitzer_Brief_EN.pdf   (EN)  Brief only, 1 page
  *
- * The CV is a separate download (/Fabian_Spitzer.pdf) — never merged here.
+ * The CVs are separate downloads (/Fabian_Spitzer_CV_EN_A.pdf, /Fabian_Spitzer_Lebenslauf_DE_A.pdf) — never merged here.
  *
  * Setup (once):
  *   npm install puppeteer-core pdf-lib

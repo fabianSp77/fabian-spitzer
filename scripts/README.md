@@ -12,7 +12,7 @@ Regenerates the two downloadable Brief PDFs the site offers as a download:
 | `/Fabian_Spitzer_Brief.pdf` | `/was-unternehmen-bekommen.html` (rendered, light-mode print) — 1 page |
 | `/Fabian_Spitzer_Brief_EN.pdf` | `/what-companies-get.html` (rendered, light-mode print) — 1 page |
 
-The CV (`/Fabian_Spitzer.pdf`) is a **separate download** — never merged into
+The CVs (`/Fabian_Spitzer_CV_EN_A.pdf`, `/Fabian_Spitzer_Lebenslauf_DE_A.pdf`) are a **separate download** — never merged into
 the brief. Both documents stay independent.
 
 ### Run
@@ -29,3 +29,7 @@ Requires Chromium at `/usr/bin/chromium` (override with `CHROMIUM_PATH=...`).
 
 - After editing the German or English brief HTML
 - After changing the print-mode CSS in either brief page
+
+## `og-image.html`
+
+Source of `/og-image.png` (1200x630). Serve the repo root locally (e.g. `python3 -m http.server`), open `/scripts/og-image.html` and screenshot at 1200x630.

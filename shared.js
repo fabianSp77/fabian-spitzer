@@ -129,7 +129,7 @@ const T = {
     f5_a:"Ich werde Teil Ihres Teams. Ich arbeite mit Führung, Entwicklung und Operations zusammen und bleibe, bis die Veränderung hält.",
     cta_h2:"Wenn KI in Ihrem<br>Betrieb nicht ankommt,<br><em>sprechen wir.</em>",
     cta_sub:"30 Minuten, kein Pitch. Erzählen Sie mir, wo es hakt, und ich sage Ihnen ehrlich, ob es passt.",
-    cta_book:"30 Minuten kennenlernen →",
+    cta_book:"Meeting buchen →",
     form_name:"Name",
     form_company:"Unternehmen und Rolle",
     form_message:"Worum geht es?",

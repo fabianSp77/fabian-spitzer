@@ -31,6 +31,7 @@ const person = (c) => JSON.stringify({
   telephone: LINKS.phone,
   address: { '@type': 'PostalAddress', addressLocality: 'Berlin', addressCountry: 'DE' },
   sameAs: [LINKS.linkedin, 'https://github.com/fabianSp77'],
+  ...(PHOTO ? { image: SITE + PHOTO } : {}),
   knowsLanguage: ['de', 'en'],
   knowsAbout: ['Operations Management', 'Organisation Building', 'KPI Management', 'Change Management', 'Partner Management', 'AI Operations', 'Interim Management'],
 });
@@ -65,17 +66,24 @@ function head(c, { title, description, path, alternates, jsonld = '', robots = '
 
 function header(c, { home = false, switchHref = c.switchHref } = {}) {
   const base = home ? '' : c.path;
+  const other = c.lang === 'de' ? 'en' : 'de';
+  const links = [['results', c.nav.results], ['get', c.nav.shift], ['about', c.nav.about], ['contact', c.nav.contact]]
+    .map(([id, label]) => `<a href="${base}#${id}">${label}</a>`)
+    .join('\n      ');
   return `<a class="skip" href="#main">${c.skip}</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="${c.path}">Fabian Spitzer</a>
-    <nav aria-label="${c.nav.label}">
-      <a href="${base}#results">${c.nav.results}</a>
-      <a href="${base}#get">${c.nav.shift}</a>
-      <a href="${base}#about">${c.nav.about}</a>
-      <a href="${base}#contact">${c.nav.contact}</a>
+    <nav class="main-nav" aria-label="${c.nav.label}">
+      ${links}
     </nav>
-    <a class="lang" href="${switchHref}" hreflang="${c.lang === 'de' ? 'en' : 'de'}" data-track="language_switch">${c.switchLabel}</a>
+    <a class="lang" href="${switchHref}" hreflang="${other}" lang="${other}" data-track="language_switch"><span class="lang-long">${c.switchLabel}</span><span class="lang-short">${c.switchShort}</span></a>
+    <details class="menu">
+      <summary>${c.nav.menu}</summary>
+      <nav aria-label="${c.nav.label}">
+      ${links}
+      </nav>
+    </details>
     <a class="btn btn-primary btn-small cta-long" href="${base}#contact" data-track="cta_click">${c.headerCta}</a>
     <a class="btn btn-primary btn-small cta-short" href="${base}#contact" data-track="cta_click">${c.headerCtaShort}</a>
   </div>
@@ -85,12 +93,13 @@ function header(c, { home = false, switchHref = c.switchHref } = {}) {
 function footer(c) {
   return `<footer class="site-footer">
   <div class="wrap">
-    <p>© 2026 Fabian Spitzer, Berlin</p>
+    <p>Fabian Spitzer, Berlin</p>
     <ul>
       <li><a href="${LINKS.linkedin}" rel="noopener" target="_blank">LinkedIn</a></li>
       <li><a href="${c.onePagerPath}">${c.footer.onePager}</a></li>
       <li><a href="/impressum.html">${c.footer.imprint}</a></li>
       <li><a href="/datenschutz.html">${c.footer.privacy}</a></li>
+      <li><button type="button" class="link-button" data-consent-settings>${c.footer.consent}</button></li>
     </ul>
   </div>
 </footer>`;
@@ -100,19 +109,22 @@ const facts = (c) => `<dl class="facts">
 ${c.profile.facts.map(([k, v]) => `        <div><dt>${k}</dt><dd>${v}</dd></div>`).join('\n')}
       </dl>`;
 
-const portrait = (c) => PHOTO
-  ? `<img class="portrait" src="${PHOTO}" alt="${c.profile.photoAlt}" width="176" height="176">`
-  : `<div class="portrait portrait-initials" aria-hidden="true">FS</div>`;
+const portrait = (alt, size, cls = '') => PHOTO
+  ? `<img class="portrait${cls}" src="${PHOTO}" alt="${alt}" width="${size}" height="${size}">`
+  : `<span class="portrait portrait-initials${cls}" aria-hidden="true">FS</span>`;
 
 function home(c) {
   const r = c.results;
   const [lead, ...others] = r.items;
-  const result = (item, cls) => `<article class="result ${cls}">
-        <p class="figure">${item.before ? `<span class="figure-before">${item.before}</span> ` : ''}${item.figure}</p>
-        <p class="figure-caption">${item.caption}</p>
+  const figure = (item) => `<p class="figure">${item.before ? `<span class="figure-before">${item.before}</span> ` : ''}${item.figure}</p>
+          <p class="figure-caption">${item.caption}</p>`;
+  const result = (item, cls = '') => `<article class="result${cls}">
+        <div class="result-top">
+          ${figure(item)}
+        </div>
         <div class="result-body">
           <h3>${item.where}</h3>
-          <p class="when">${item.when}</p>
+          <p class="when">${item.context}, ${item.when}</p>
           <p>${item.text}</p>${item.built ? `\n          <ul class="built">\n${item.built.map((x) => `            <li>${x}</li>`).join('\n')}\n          </ul>` : ''}
         </div>
       </article>`;
@@ -125,11 +137,15 @@ ${header(c, { home: true })}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
+        <p class="who">
+          ${portrait('', 72, ' portrait-small')}
+          <span><strong>${c.hero.who[0]}</strong><span>${c.hero.who[1]}</span><span>${c.hero.who[2]}</span></span>
+        </p>
         <h1>${c.hero.h1}</h1>
         <p class="lead">${c.hero.lead}</p>
         <div class="actions">
-          <a class="btn btn-primary" href="${LINKS.booking}" target="_blank" rel="noopener noreferrer">${c.book}</a>
-          <a class="btn btn-ghost" href="${c.cv}" download>${c.cvButton}</a>
+          <a class="btn btn-primary" href="${LINKS.booking}" target="_blank" rel="noopener noreferrer" data-track="booking_click">${c.book}</a>
+          <a class="btn btn-ghost" href="${c.cv}">${c.cvButton}</a>
         </div>
         <p class="hero-note">${c.hero.note}</p>
         <ul class="glance">
@@ -138,7 +154,7 @@ ${c.hero.glance.map(([figure, text]) => `          <li><strong>${figure}</strong
       </div>
       <aside class="profile" aria-label="Fabian Spitzer">
         <div class="profile-head">
-          ${portrait(c)}
+          ${portrait(c.profile.photoAlt, 176)}
           <p class="profile-name">Fabian Spitzer</p>
           <p class="profile-role">${c.profile.role}</p>
         </div>
@@ -150,10 +166,9 @@ ${c.hero.glance.map(([figure, text]) => `          <li><strong>${figure}</strong
   <section class="section" id="results">
     <div class="wrap">
       <h2>${r.h2}</h2>
-      <p class="intro">${r.intro}</p>
       <div class="results">
-      ${result(lead, 'result-lead')}
-      ${others.map((i) => result(i, '')).join('\n      ')}
+      ${result(lead, ' result-lead')}
+      ${others.map((i) => result(i)).join('\n      ')}
       </div>
       <h3 class="more-title">${r.moreTitle}</h3>
       <ul class="more">
@@ -169,8 +184,9 @@ ${r.more.map(([when, where, text]) => `        <li><span class="when">${when}</s
       <div class="shift-head" aria-hidden="true"><span>${c.shift.before}</span><span>${c.shift.after}</span></div>
       <ul class="shift">
 ${c.shift.rows.map(([before, title, text, proof]) => `        <li>
-          <p class="shift-before" data-label="${c.shift.before}">${before}</p>
+          <p class="shift-before"><span class="shift-label">${c.shift.before}:</span> ${before}</p>
           <div class="shift-after">
+            <p class="shift-label">${c.shift.after}:</p>
             <h3>${title}</h3>
             <p>${text}</p>
             <p class="proof">${proof}</p>
@@ -183,6 +199,7 @@ ${c.shift.rows.map(([before, title, text, proof]) => `        <li>
   <section class="section" id="start">
     <div class="wrap">
       <h2>${c.plan.h2}</h2>
+      <p class="intro">${c.plan.intro}</p>
       <ol class="plan">
 ${c.plan.steps.map(([when, title, text]) => `        <li><p class="when">${when}</p><h3>${title}</h3><p>${text}</p></li>`).join('\n')}
       </ol>
@@ -216,14 +233,14 @@ ${c.faq.items.map(([q, a]) => `        <details>
       <div>
         <h2>${c.contact.h2}</h2>
         <p>${c.contact.text}</p>
-        <a class="btn btn-primary" href="${LINKS.booking}" target="_blank" rel="noopener noreferrer">${c.book}</a>
+        <a class="btn btn-primary" href="${LINKS.booking}" target="_blank" rel="noopener noreferrer" data-track="booking_click">${c.book}</a>
         <p class="contact-or">${c.contact.or}</p>
         <ul class="contact-list">
           <li><a href="mailto:${LINKS.email}">${LINKS.email}</a></li>
           <li><a href="${LINKS.phoneHref}">${LINKS.phone}</a></li>
           <li><a href="${LINKS.linkedin}" target="_blank" rel="noopener">${c.contact.linkedin}</a></li>
-          <li><a href="${c.cv}" download>${c.cvButton}</a></li>
-          <li><a href="${c.contact.cvOther[1]}" download>${c.contact.cvOther[0]}</a></li>
+          <li><a href="${c.cv}">${c.cvButton}</a></li>
+          <li><a href="${c.contact.cvOther[1]}" lang="${c.contact.cvOther[2]}">${c.contact.cvOther[0]}</a></li>
         </ul>
       </div>
       <div class="form-card">
@@ -234,7 +251,7 @@ ${c.faq.items.map(([q, a]) => `        <details>
           <input type="hidden" name="_subject" value="${f.subject}">
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="f-name">${f.name}</label>
-          <input type="text" name="name" id="f-name" autocomplete="name" required>
+          <input type="text" name="name" id="f-name" autocomplete="name" pattern=".*\\S.*" required>
           <label for="f-email">${f.email}</label>
           <input type="email" name="email" id="f-email" autocomplete="email" required>
           <label for="f-company">${f.company}</label>
@@ -244,7 +261,7 @@ ${c.faq.items.map(([q, a]) => `        <details>
           <button type="submit" class="btn btn-deep">${f.send}</button>
           <p class="form-privacy">${f.privacy} <a href="/datenschutz.html">${f.privacyLink}</a></p>
         </form>
-        <div id="formSuccess" class="form-success" role="status" hidden>
+        <div id="formSuccess" class="form-success" role="status" tabindex="-1" hidden>
           <h3>${f.okTitle}</h3>
           <p>${f.okText}</p>
         </div>
@@ -268,9 +285,12 @@ ${header(c, { switchHref: other.onePagerPath })}
 <main id="main">
   <div class="sheet">
     <header class="sheet-head">
-      <div>
-        <p class="sheet-name">Fabian Spitzer</p>
-        <p>${c.profile.role}, Berlin</p>
+      <div class="sheet-id">
+        ${portrait(c.profile.photoAlt, 88, ' portrait-sheet')}
+        <div>
+          <p class="sheet-name">Fabian Spitzer</p>
+          <p>${c.profile.role}, Berlin</p>
+        </div>
       </div>
       <ul>
         <li><a href="mailto:${LINKS.email}">${LINKS.email}</a></li>
@@ -298,7 +318,7 @@ ${c.shift.rows.map(([, title, text]) => `      <li><strong>${title}</strong> ${t
   </div>
   <p class="sheet-actions">
     <button type="button" class="btn btn-ghost" data-print>${o.print}</button>
-    <a class="btn btn-primary" href="${c.cv}" download>${c.cvButton}</a>
+    <a class="btn btn-primary" href="${c.cv}">${c.cvButton}</a>
   </p>
 </main>
 ${footer(c)}

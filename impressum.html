@@ -26,13 +26,22 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">Fabian Spitzer</a>
-    <nav aria-label="Hauptmenü">
-      <a href="/#results">Erfolge</a>
+    <nav class="main-nav" aria-label="Hauptmenü">
+      <a href="/#results">Ergebnisse</a>
       <a href="/#get">Was Sie bekommen</a>
       <a href="/#about">So arbeite ich</a>
       <a href="/#contact">Kontakt</a>
     </nav>
-    <a class="lang" href="/en/" hreflang="en" data-track="language_switch">English</a>
+    <a class="lang" href="/en/" hreflang="en" lang="en" data-track="language_switch"><span class="lang-long">English</span><span class="lang-short">EN</span></a>
+    <details class="menu">
+      <summary>Menü</summary>
+      <nav aria-label="Hauptmenü">
+      <a href="/#results">Ergebnisse</a>
+      <a href="/#get">Was Sie bekommen</a>
+      <a href="/#about">So arbeite ich</a>
+      <a href="/#contact">Kontakt</a>
+      </nav>
+    </details>
     <a class="btn btn-primary btn-small cta-long" href="/#contact" data-track="cta_click">Gespräch vereinbaren</a>
     <a class="btn btn-primary btn-small cta-short" href="/#contact" data-track="cta_click">Kontakt</a>
   </div>
@@ -98,12 +107,13 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>© 2026 Fabian Spitzer, Berlin</p>
+    <p>Fabian Spitzer, Berlin</p>
     <ul>
       <li><a href="https://www.linkedin.com/in/fabian-spitzer/" rel="noopener" target="_blank">LinkedIn</a></li>
       <li><a href="/was-unternehmen-bekommen.html">Kurzprofil auf einer Seite</a></li>
       <li><a href="/impressum.html">Impressum</a></li>
       <li><a href="/datenschutz.html">Datenschutz</a></li>
+      <li><button type="button" class="link-button" data-consent-settings>Statistik-Einstellungen</button></li>
     </ul>
   </div>
 </footer>

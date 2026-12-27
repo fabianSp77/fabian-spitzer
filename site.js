@@ -8,17 +8,17 @@
   var TXT = {
     de: {
       title: 'Besucherstatistik',
-      body: 'Darf ich mit Google Analytics messen, welche Inhalte gelesen werden? Erst nach Ihrer Zustimmung werden Daten erhoben.',
+      body: 'Darf ich mit Google Analytics messen, was gelesen wird? Dafür werden Cookies gesetzt.',
       accept: 'Akzeptieren',
       reject: 'Ablehnen',
       privacy: 'Datenschutz'
     },
     en: {
       title: 'Visitor statistics',
-      body: 'May I use Google Analytics to see which content gets read? Nothing is collected unless you agree.',
+      body: 'May I use Google Analytics to measure what gets read? This sets cookies.',
       accept: 'Accept',
       reject: 'Reject',
-      privacy: 'Privacy'
+      privacy: 'Privacy (in German)'
     }
   };
 
@@ -83,7 +83,7 @@
     banner.appendChild(node('strong', { id: 'fs-consent-title' }, t.title));
     banner.appendChild(body);
     banner.appendChild(actions);
-    document.body.appendChild(banner);
+    document.body.prepend(banner); // first in tab order
   }
 
   function dropAnalyticsCookies() {
@@ -123,6 +123,8 @@
       } else if (track === 'language_switch') {
         var from = document.documentElement.lang;
         send('language_switch', { from_lang: from, to_lang: from === 'de' ? 'en' : 'de' });
+      } else if (track === 'booking_click') {
+        send('booking_click', { link_url: href, link_text: text });
       } else if (track === 'cta_click') {
         send('cta_click', { cta_label: text, cta_destination: href });
       } else if (/^https?:/i.test(href) && link.host !== location.host) {
@@ -140,12 +142,22 @@
     var button = form.querySelector('button[type="submit"]');
     var label = button.textContent;
 
+    var message = form.querySelector('textarea');
+    message.addEventListener('input', function () { message.setCustomValidity(''); });
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      if (!message.value.trim()) {
+        message.value = '';
+        form.reportValidity();
+        return;
+      }
       button.disabled = true;
       button.textContent = form.getAttribute('data-sending');
       var endpoint = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var options = { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } };
+      if (window.AbortSignal && AbortSignal.timeout) options.signal = AbortSignal.timeout(10000);
+      fetch(endpoint, options)
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
@@ -154,6 +166,7 @@
           if (String(data.success) !== 'true') throw new Error('rejected');
           form.hidden = true;
           success.hidden = false;
+          success.focus();
           send('generate_lead', { form_location: 'homepage', form_id: 'contactForm' });
         })
         .catch(function () {
@@ -170,8 +183,27 @@
   if (consent === null) showBanner();
   else if (consent.analytics === true) loadAnalytics();
 
+  // Close the small-screen menu after a choice or with Escape.
+  function menu() {
+    var details = document.querySelector('details.menu');
+    if (!details) return;
+    details.addEventListener('click', function (event) {
+      if (event.target.closest('a')) details.open = false;
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && details.open) {
+        details.open = false;
+        details.querySelector('summary').focus();
+      }
+    });
+  }
+
   trackClicks();
   contactForm();
+  menu();
+  document.querySelectorAll('[data-consent-settings]').forEach(function (button) {
+    button.addEventListener('click', window.fsConsent.revoke);
+  });
   document.querySelectorAll('[data-print]').forEach(function (button) {
     button.addEventListener('click', function () { window.print(); });
   });

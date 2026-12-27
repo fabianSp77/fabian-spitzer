@@ -49,7 +49,7 @@ const de = {
       ['Form', 'Festanstellung oder Interim für 3 bis 12 Monate'],
       ['Ort', 'Berlin, Umzug bei passender Rolle'],
       ['Start', 'nach Absprache'],
-      ['Sprachen', 'Deutsch (Muttersprache), Englisch (im Beruf)'],
+      ['Sprachen', 'Deutsch (Muttersprache), Englisch (berufliches Niveau)'],
     ],
   },
   results: {

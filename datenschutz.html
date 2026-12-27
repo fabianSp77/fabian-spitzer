@@ -2,83 +2,52 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Datenschutzerklärung — Fabian Spitzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datenschutzerklärung | Fabian Spitzer</title>
   <meta name="description" content="Datenschutzerklärung gemäß DSGVO für fabian-spitzer.de.">
   <meta name="robots" content="noindex, follow">
-  <meta property="og:title" content="Datenschutzerklärung — Fabian Spitzer">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://fabian-spitzer.de/datenschutz.html">
   <link rel="canonical" href="https://fabian-spitzer.de/datenschutz.html">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23d4a054'/><text x='6' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23060610'>FS</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Datenschutzerklärung | Fabian Spitzer">
+  <meta property="og:description" content="Datenschutzerklärung gemäß DSGVO für fabian-spitzer.de.">
+  <meta property="og:url" content="https://fabian-spitzer.de/datenschutz.html">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:image" content="https://fabian-spitzer.de/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23123f34'/><text x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='17' fill='%23f4b63f'>FS</text></svg>">
+  <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
-  <link rel="stylesheet" href="styles.css">
-  <!-- Google tag (gtag.js) — Consent Mode v2, default denied (DSGVO) -->
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    try {
-      var c = JSON.parse(localStorage.getItem('fs_consent_v1') || 'null');
-      if (c && c.analytics === true) {
-        gtag('consent', 'update', { 'analytics_storage': 'granted' });
-      }
-    } catch (e) {}
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NVHW4JERTN"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-NVHW4JERTN', {
-      'anonymize_ip': true,
-      'allow_google_signals': false,
-      'allow_ad_personalization_signals': false
-    });
-  </script>
+  <link rel="stylesheet" href="/site.css">
+  <script src="/site.js" defer></script>
 </head>
 <body>
-
-<div class="noise" aria-hidden="true"></div>
-
-<!-- ═══ NAV ═══ -->
-<nav role="navigation" aria-label="Hauptnavigation">
-  <div class="container">
-    <a href="/" class="nav-name"><span>FS</span> / Fabian Spitzer</a>
-    <button class="nav-burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navMenu">
-      <span></span><span></span><span></span>
-    </button>
-    <div class="nav-menu" id="navMenu">
-      <ul class="nav-links">
-        <li><a href="/track-record.html">Track Record</a></li>
-        <li><a href="/approach.html">Arbeitsweise</a></li>
-        <li><a href="/why-now.html">Warum jetzt</a></li>
-        <li><a href="/#contact">Kontakt</a></li>
-        <li><a href="/Fabian_Spitzer_Lebenslauf_DE_A.pdf" download>CV ↓</a></li>
-      </ul>
-      <div class="nav-right">
-        <a href="/#contact" class="nav-cta">Gespräch</a>
-      </div>
-    </div>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Fabian Spitzer</a>
+    <nav aria-label="Hauptmenü">
+      <a href="/#results">Erfolge</a>
+      <a href="/#get">Was Sie bekommen</a>
+      <a href="/#about">So arbeite ich</a>
+      <a href="/#contact">Kontakt</a>
+    </nav>
+    <a class="lang" href="/en/" hreflang="en" data-track="language_switch">English</a>
+    <a class="btn btn-primary btn-small cta-long" href="/#contact" data-track="cta_click">Gespräch vereinbaren</a>
+    <a class="btn btn-primary btn-small cta-short" href="/#contact" data-track="cta_click">Kontakt</a>
   </div>
-</nav>
-
-<main>
+</header>
+<main id="main">
 
 <section class="subpage-hero">
-  <div class="container">
-    <div class="sec-label">Rechtliches</div>
+  <div class="wrap">
     <h1>Datenschutzerklärung</h1>
     <p>Informationen zur Verarbeitung personenbezogener Daten gemäß Art. 13 und 14 DSGVO.</p>
   </div>
 </section>
 
 <section class="legal">
-  <div class="container">
+  <div class="wrap">
 
     <h2>1. Verantwortlicher</h2>
     <p>
@@ -104,7 +73,7 @@
 
     <h2>3. Schriftarten (selbst gehostet)</h2>
     <p>
-      Diese Website verwendet die Schriften „DM Serif Display", „JetBrains Mono" und „Outfit". Die Schriftdateien werden <strong>direkt von diesem Server</strong> ausgeliefert (Pfad <code>/fonts/</code>) und nicht von einem Drittanbieter wie Google Fonts. Es findet daher <strong>keine Übertragung Ihrer IP-Adresse an Google</strong> oder einen anderen Dritten statt.
+      Diese Website verwendet die Schriften „DM Serif Display" und „Outfit". Die Schriftdateien werden <strong>direkt von diesem Server</strong> ausgeliefert (Pfad <code>/fonts/</code>) und nicht von einem Drittanbieter wie Google Fonts. Es findet daher <strong>keine Übertragung Ihrer IP-Adresse an Google</strong> oder einen anderen Dritten statt.
     </p>
 
     <h2>4. Kontaktformular und Terminbuchung</h2>
@@ -124,14 +93,13 @@
 
     <h2>5. Lokaler Speicher (Local Storage)</h2>
     <p>
-      Diese Website speichert in Ihrem Browser zwei technische Werte:
+      Diese Website speichert in Ihrem Browser einen technischen Wert:
     </p>
     <ul>
-      <li><code>fsLang</code> — hält fest, ob Sie die deutsche oder englische Sprachversion gewählt haben.</li>
       <li><code>fs_consent_v1</code> — hält Ihre Entscheidung zur Webanalyse fest (siehe Abschnitt&nbsp;6), damit das Consent-Banner Sie nicht erneut fragt.</li>
     </ul>
     <p>
-      Beide Werte werden ausschließlich auf Ihrem Gerät gespeichert. Es findet keine Übertragung an mich oder Dritte statt. Sie können diese Einträge jederzeit über die Browser-Einstellungen löschen.
+      Der Wert wird ausschließlich auf Ihrem Gerät gespeichert. Es findet keine Übertragung an mich oder Dritte statt. Sie können diesen Eintrag jederzeit über die Browser-Einstellungen löschen.
     </p>
 
     <h2>6. Cookies und Webanalyse (Google Analytics 4)</h2>
@@ -149,7 +117,7 @@
       <strong>Gesetzte Cookies (nach Einwilligung):</strong> <code>_ga</code> (Laufzeit 2&nbsp;Jahre), <code>_ga_NVHW4JERTN</code> (Laufzeit 2&nbsp;Jahre) — sie unterscheiden Erst- und wiederkehrende Besucher.
     </p>
     <p>
-      <strong>Rechtsgrundlage:</strong> Ihre Einwilligung gemäß Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie § 25 Abs.&nbsp;1 TDDDG. Vor einer Einwilligung werden ausschließlich technische Consent-Mode-Signale ohne Personenbezug übertragen.
+      <strong>Rechtsgrundlage:</strong> Ihre Einwilligung gemäß Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie § 25 Abs.&nbsp;1 TDDDG. Ohne Einwilligung wird Google Analytics nicht geladen, und es werden keine Daten an Google übertragen.
     </p>
     <p>
       <strong>Drittlandübermittlung:</strong> Eine Übermittlung an Google LLC in den USA ist möglich. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert.
@@ -158,10 +126,10 @@
       <strong>Speicherdauer der Auswertungen:</strong> Aggregierte Auswertungen in Google Analytics werden nach 14&nbsp;Monaten automatisch gelöscht.
     </p>
     <p>
-      <strong>Widerruf Ihrer Einwilligung:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Beim Widerruf wird Ihre lokale Entscheidung gelöscht und das Consent-Banner erscheint erneut:
+      <strong>Widerruf Ihrer Einwilligung:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Beim Widerruf werden Ihre lokale Entscheidung und die Analyse-Cookies gelöscht, die Seite lädt neu und das Consent-Banner erscheint erneut:
     </p>
     <p>
-      <button type="button" id="fs-consent-revoke" class="btn-secondary" onclick="window.fsConsent && window.fsConsent.revoke()">Einwilligung widerrufen</button>
+      <button type="button" id="fs-consent-revoke" class="btn btn-ghost" onclick="window.fsConsent && window.fsConsent.revoke()">Einwilligung widerrufen</button>
     </p>
     <p>
       Alternativ können Sie die Datenerhebung ganz unterbinden, indem Sie das offizielle <a href="https://tools.google.com/dlpage/gaoptout?hl=de" target="_blank" rel="noopener">Google Analytics Opt-Out-Browser-Add-On</a> installieren.
@@ -169,7 +137,7 @@
 
     <h2>7. Externe Links</h2>
     <p>
-      Diese Website enthält Links zu externen Anbietern (LinkedIn, Anthropic). Beim Aufruf dieser Links verlassen Sie meine Website; für die Datenverarbeitung der Drittanbieter ist deren jeweilige Datenschutzerklärung maßgeblich.
+      Diese Website enthält Links zu externen Anbietern (LinkedIn, Calendly). Beim Aufruf dieser Links verlassen Sie meine Website; für die Datenverarbeitung der Drittanbieter ist deren jeweilige Datenschutzerklärung maßgeblich.
     </p>
 
     <h2>8. Ihre Rechte</h2>
@@ -303,27 +271,22 @@
       Diese Datenschutzerklärung kann angepasst werden, um sie an geänderte Rechtslagen oder Änderungen meines Angebots anzupassen. Es gilt jeweils die zum Zeitpunkt Ihres Besuchs hier veröffentlichte Fassung.
     </p>
 
-    <p class="legal-meta">Stand: 29.11.2026.</p>
+    <p class="legal-meta">Stand: 27.12.2026.</p>
 
   </div>
 </section>
 
 </main>
-
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="container">
-    <span class="footer-left">© 2026 Fabian Spitzer · Berlin</span>
-    <div class="footer-right">
-      <a href="https://www.linkedin.com/in/fabian-spitzer/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="/was-unternehmen-bekommen.html">1-Pager</a>
-      <a href="/impressum.html">Impressum</a>
-      <a href="/datenschutz.html">Datenschutz</a>
-      <a href="/Fabian_Spitzer_Lebenslauf_DE_A.pdf" download>CV (PDF)</a>
-    </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Fabian Spitzer, Berlin</p>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/fabian-spitzer/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="/was-unternehmen-bekommen.html">Kurzprofil auf einer Seite</a></li>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/datenschutz.html">Datenschutz</a></li>
+    </ul>
   </div>
 </footer>
-
-<script src="shared.js"></script>
 </body>
 </html>

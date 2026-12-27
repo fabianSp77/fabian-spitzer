@@ -1,19 +1,35 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/fonts.css">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Social preview image (1200x630)</title>
+<link rel="stylesheet" href="/fonts.css">
 <style>
-html,body{margin:0;width:1200px;height:630px;background:#060610;overflow:hidden}
-body{position:relative;font-family:'Outfit',sans-serif;
- background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px}
-.mono{position:absolute;left:96px;top:80px;width:76px;height:76px;border:3px solid #d4a054;color:#d4a054;font-family:'JetBrains Mono';font-size:30px;display:flex;align-items:center;justify-content:center}
-.eye{position:absolute;left:204px;top:108px;font-family:'JetBrains Mono';font-size:18px;letter-spacing:.2em;color:#d4a054}
-h1{position:absolute;left:94px;top:228px;margin:0;font-family:'DM Serif Display';font-weight:400;font-size:84px;color:#eceae7;letter-spacing:-.01em}
-p{position:absolute;left:96px;top:338px;margin:0;font-family:'DM Serif Display';font-size:28px;color:#c9c6c1}
-p em{color:#eceae7}
-.m{position:absolute;left:96px;top:512px;display:flex;gap:44px;align-items:baseline}
-.m b{font-family:'JetBrains Mono';font-weight:600;font-size:24px;color:#d4a054;margin-right:10px}
-.m span{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;color:#8a8794}
-</style></head><body>
-<div class="mono">FS</div><div class="eye">AGENTIC COO · HEAD OF AI OPERATIONS</div>
-<h1>Fabian Spitzer</h1>
-<p>Growing faster than your processes? <em>I build the system behind it.</em></p>
-<div class="m"><div><b>€4B+</b><span>ANNUAL VOLUME</span></div><div><b>€223M</b><span>FINANCING VOLUME</span></div><div><b>€1.3M</b><span>EBITDA IN 6 MONTHS</span></div></div>
-</body></html>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #eef4f1; color: #14302a; font-family: 'Outfit', sans-serif; }
+  .name { position: absolute; left: 80px; top: 64px; font: 400 34px 'DM Serif Display', serif; }
+  h1 { position: absolute; left: 80px; top: 138px; width: 1040px; margin: 0; font: 400 68px/1.14 'DM Serif Display', serif; text-wrap: balance; }
+  h1 span { display: block; }
+  .glance { position: absolute; left: 0; right: 0; bottom: 0; height: 154px; padding: 56px 80px 0; background: #123f34; color: #d5e5de; display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+  .glance b { display: block; font: 400 46px/1.2 'DM Serif Display', serif; color: #f4b63f; white-space: nowrap; }
+  .glance span { display: block; margin-top: 6px; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="name">Fabian Spitzer</div>
+<h1></h1>
+<div class="glance"></div>
+<!-- Text comes from content.mjs, so the image never drifts from the site. ?lang=en for English. -->
+<script type="module">
+  import { CONTENT } from './content.mjs';
+  const c = CONTENT[new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'de'];
+  document.querySelector('h1').innerHTML = c.hero.h1;
+  const where = c.results.items.map((i) => i.where.split(',')[0]);
+  document.querySelector('.glance').innerHTML = c.hero.glance
+    .map(([figure], n) => `<div><b>${figure}</b><span>${where[n]}: ${c.results.items[n].caption.split(',')[0]}</span></div>`)
+    .join('');
+  document.title = 'ready';
+</script>
+</body>
+</html>

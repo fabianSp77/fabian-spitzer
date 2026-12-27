@@ -95,8 +95,12 @@ nav .container { display:flex; justify-content:space-between; align-items:center
 .hero h1 { font-family:var(--serif); font-size:clamp(34px, 5.2vw, 62px); font-weight:400; line-height:1.08; letter-spacing:-.025em; max-width:780px;
   opacity:0; animation:fadeUp .8s .45s forwards; }
 .hero h1 em { color:var(--amber); font-style:italic; }
-.hero-sub { font-size:17px; font-weight:300; color:var(--text-secondary); margin-top:20px; max-width:520px; line-height:1.7;
+.hero-sub { font-size:17px; font-weight:300; color:var(--text-secondary); margin-top:20px; max-width:600px; line-height:1.7;
   opacity:0; animation:fadeUp .7s .6s forwards; }
+
+/* German numbers carry longer units, so they get a smaller size and never wrap. */
+.hero-metric-val { white-space:nowrap; }
+html[lang="de"] .hero-metric .hero-metric-val { font-size:clamp(24px, 3vw, 38px); }
 
 /* ── Hero Metrics ── */
 .hero-metrics { display:grid; grid-template-columns:repeat(4, 1fr); gap:0; margin-top:56px; border-top:1px solid var(--border); border-bottom:1px solid var(--border);
@@ -468,6 +472,21 @@ nav .container { display:flex; justify-content:space-between; align-items:center
   line-height:1.7; max-width:680px;
 }
 
+/* First 90 days + leadership */
+.plan { padding:20px 0 100px; }
+.plan-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; margin-top:56px; background:var(--border); border:1px solid var(--border); }
+.plan-step { background:var(--bg-elevated); padding:36px 30px; }
+.plan-key { font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+.plan-step h3 { font-family:var(--serif); font-size:24px; font-weight:400; line-height:1.2; margin-bottom:12px; }
+.plan-step p { font-size:14px; color:var(--text-secondary); font-weight:300; line-height:1.7; }
+.lead { padding:20px 0 100px; }
+@media (max-width:768px) {
+  .plan { padding:0 0 70px; }
+  .plan-grid { grid-template-columns:1fr; margin-top:36px; }
+  .plan-step { padding:28px 24px; }
+  .lead { padding:0 0 70px; }
+}
+
 /* Sweet Spot */
 .usp-sweet { margin-top:48px; padding-top:48px; border-top:1px solid var(--border); }
 .usp-sweet-label {
@@ -654,3 +673,13 @@ footer .container { display:flex; justify-content:space-between; align-items:cen
   #fs-consent-banner .fs-consent-accept:hover { transform:none; }
 }
 
+
+/* German nav labels are longer: keep them on one line on narrower desktops and tablets. */
+.nav-name, .nav-links a { white-space:nowrap; }
+@media (min-width:769px) and (max-width:1120px) {
+  .nav-links { gap:14px; }
+  .nav-links a { font-size:10px; letter-spacing:.02em; }
+  html[lang="de"] .nav-links li:nth-child(3) { display:none; } /* "Warum jetzt" stays reachable from the homepage */
+  .nav-name { font-size:12px; }
+  nav .nav-cta { display:none; }
+}

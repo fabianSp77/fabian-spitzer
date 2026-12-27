@@ -13,52 +13,65 @@ const T = {
     nav_cta:"Gespräch",
     nav_dl:"Lebenslauf ↓",
     hero_eyebrow:"Agentic COO &amp; Head of AI Operations · Berlin",
-    hero_h1:"Ich bringe KI in den Betrieb.<br><em>Messbar und mit den Menschen, die ihn tragen.</em>",
-    hero_sub:"18 Jahre Führung in Operations, Vertrieb und Organisationsaufbau in Digitalunternehmen und FinTechs im DACH Raum. Heute helfe ich Unternehmen, KI vom Pilot in den Alltag zu bringen: die richtigen Abläufe, Agenten, die laufen, und Ergebnisse, die man messen kann.",
-    m_volume:"Jahresvolumen aufgebaut (CHECK24)",
+    hero_h1:"Ihre Firma wächst schneller als ihre Abläufe?<br><em>Ich baue das System dahinter.</em>",
+    hero_sub:"Klare Abläufe, Kennzahlen und Führungskräfte, die selbst Verantwortung tragen. Und ich teste es bewusst, bis es ohne mich läuft. 18 Jahre Führung als Geschäftsführer, COO und Managing Director. Wo es sich lohnt, baue ich die KI dafür selbst.",
+    m_volume:"Jahresvolumen, Bereich von null aufgebaut (CHECK24)",
     m_growth:"Finanzierungsvolumen, vorher 38 Mio. € (DFKP, 24 Monate)",
     m_ebitda:"EBITDA in sechs Monaten (Interlead)",
     m_team:"Conversion von Anfrage zu Abschluss (DFKP)",
     cta_talk:"Gespräch vereinbaren",
     strip_label:"Aufgebaut und skaliert bei",
-    usp_eyebrow:"Was Unternehmen bekommen",
-    usp_headline:"Strategie ist selten das Problem.<br><em>Die Umsetzung schon.</em>",
-    usp_bridge:"Die meisten Strategien scheitern irgendwo zwischen Folie 12 und dem Alltag im Team. Genau dort arbeite ich: als ruhige Führungskraft, der die Geschäftsführung die Umsetzung überlassen kann, ohne jede Woche nachzufassen.",
-    usp1_title:"Organisationen, die <em>tragen</em>.",
-    usp1_claim:"Ich baue mehrstufige Organisationen auf: Teams mit Teamleitungen, darüber Heads of, daneben Backoffice, Academy und Operations Management. Klare Rollen, klare Ziele und Leute, die bleiben.",
-    usp1_proof:"<strong>CHECK24:</strong> Konsumentenkredite von Grund auf aufgebaut und in elf Jahren auf über 4 Mrd. € Jahresvolumen und zur Marktführerschaft geführt, mit wöchentlichem Reporting an die Eigentümer.",
+    usp_eyebrow:"Was Sie bekommen",
+    usp_headline:"Was in Ihrer Firma danach<br><em>anders ist.</em>",
+    usp_bridge:"Bei CHECK24 habe ich mit dem Vorstand, einem Produktmanager und einem ITler angefangen. Elf Jahre später war der Bereich Marktführer mit über 4 Mrd. € Jahresvolumen. So arbeite ich: aufbauen, messbar machen, übergeben.",
+    usp1_title:"Abläufe, die auch bei Störungen <em>tragen</em>.",
+    usp1_claim:"Klare Zuständigkeiten und ein fester Plan für den Ausfall: Was passiert, wenn ein Partner abspringt, ein Produkt wegfällt oder ein System steht. Ihr Team handelt, ohne auf mich zu warten.",
+    usp1_proof:"<strong>CHECK24:</strong> Schaltete eine Bank ein wichtiges Produkt ab, durfte der Vertrieb nicht stehen bleiben. Deshalb stand vorher fest, was das Team als Nächstes tut.",
     usp1_metric_label:"CHECK24 · 11 Jahre",
-    usp2_title:"Wachstum, das sich <em>steuern</em> lässt.",
-    usp2_claim:"Klare Ziele, kleine Schritte, KPI Steuerung und ein Wochenstatus. Sie geben die Ziele vor, ich bringe Team, Prozesse und Reporting dorthin, wo sie hin müssen.",
-    usp2_proof:"<strong>DFKP (Geschäftsführer und COO):</strong> Finanzierungsvolumen in 24 Monaten von 38 auf 223 Mio. €, fast das Sechsfache · Conversion von Anfrage zu Abschluss plus 34 % &nbsp;·&nbsp; <strong>Interlead (Interim COO):</strong> operative Steuerung neu aufgesetzt; 27 Mio. € Umsatz und 1,3 Mio. € EBITDA in sechs Monaten.",
-    usp2_metric_label:"DFKP · 24 Monate",
-    usp3_title:"KI, die sich im <em>Betrieb</em> rechnet.",
-    usp3_claim:"Ich suche die Abläufe, in denen sich KI lohnt, führe Agenten ein und messe das Ergebnis. Ein gemeinsamer Ansatz für das ganze Unternehmen mit dem Return on Investment als Maßstab, keine verstreuten Lizenzen und Insellösungen.",
-    usp3_proof:"<strong>Governance von Anfang an:</strong> Use Cases priorisieren, Business Case und KPIs, Datenschutz (DSGVO) und EU AI Act.",
-    usp3_metric_label:"als Maßstab",
-    usp4_title:"Jemand, der KI <em>selbst baut</em>.",
-    usp4_claim:"Ich beauftrage KI nicht nur, ich nutze sie jeden Tag: eigene Agentensysteme für Recherche und Marktbeobachtung mit automatischer Bewertung und Sprachagenten, die echte Kundenanrufe angenommen haben.",
-    usp4_proof:"<strong>AskProAI (01/2025 bis 11/2026):</strong> ein Unternehmen allein mit KI aufgebaut. Sprachagenten für echte Kunden, von der Anrufannahme bis zur Terminvereinbarung, dazu eine eigene Kundenverwaltung mit Terminmanagement. Im November 2026 abgeschlossen, Technologie verkauft.",
-    usp4_metric_label:"mit echten Kunden",
-    usp5_title:"Veränderung, die <em>mitgetragen</em> wird.",
-    usp5_claim:"Ich führe ruhig und nehme Menschen mit, auch bei schwierigen Entscheidungen und bei der Einführung von KI. KI soll Menschen zu relevanteren Aufgaben bringen und sie nicht zurücklassen.",
-    usp5_proof:"<strong>Brücke zwischen den Bereichen:</strong> Vertrieb, Operations, IT und Produkt, B2B und B2C. Eng mit IT und Produkt zusammengearbeitet, eigene CRM Systeme mitentwickelt, Partnerverträge verhandelt und geschlossen, teilweise HR Verantwortung.",
-    usp5_metric_label:"bereichsübergreifend",
-    usp_filter_eyebrow:"Filter: was Sie nicht bekommen",
-    usp_filter_h3:"Politisches Stakeholder Management auf Vorstandsebene, bei dem die operative Wahrheit hinter politischer Sprache zurücktreten muss. <em>Dafür bin ich nicht die richtige Wahl.</em>",
-    usp_filter_p:"Das ist keine Schwäche, das ist eine bewusste Wahl. Wer Klartext schätzt und die Substanz entscheiden lässt, wird gut mit mir arbeiten.",
-    usp_sweet_label:"Sweet Spot",
+    usp2_title:"Zahlen, nach denen Sie <em>steuern</em> können.",
+    usp2_claim:"Kennzahlen je Team, ein wöchentlicher Status und ein klares Bild, wo Conversion und Marge verloren gehen. Sie geben die Ziele vor, ich bringe Team und Prozesse dorthin.",
+    usp2_proof:"<strong>DFKP (Geschäftsführer und COO):</strong> Finanzierungsvolumen in 24 Monaten von 38 auf 223 Mio. €, Conversion von Anfrage zu Abschluss plus 34 %. <strong>Interlead (Interim COO):</strong> operative Steuerung neu aufgesetzt; 27 Mio. € Umsatz und 1,3 Mio. € EBITDA in sechs Monaten.",
+    usp2_metric_label:"Conversion · DFKP",
+    usp3_title:"Führungskräfte aus den <em>eigenen Reihen</em>.",
+    usp3_claim:"Teamleitungen und Heads of, die selbst Verantwortung tragen, dazu Academy und Einarbeitung, damit neue Leute schnell produktiv sind, auch wenn sich das Team verdoppelt.",
+    usp3_proof:"<strong>CHECK24:</strong> Das Team hat sich in den ersten Jahren immer wieder verdoppelt. Die Führung kam aus den eigenen Reihen, neue Leute wurden in der eigenen Academy eingearbeitet.",
+    usp3_metric_label:"bei CHECK24 und DFKP",
+    usp4_title:"Vertrieb und Partnerkanäle, die <em>planbar</em> werden.",
+    usp4_claim:"Direktvertrieb und Partnervertrieb, Partner nach Wirkung priorisiert, ein CRM, das den Ablauf führt. Ich baue die Teams dafür auf und führe sie.",
+    usp4_proof:"<strong>FinCompare:</strong> Direktvertrieb und Partnervertrieb von null aufgebaut, HubSpot, Partner Scoring und gebührenbasierte Monetarisierung eingeführt. <strong>CHECK24:</strong> Bankpartner angebunden. <strong>DFKP:</strong> Partnernetzwerk aufgebaut.",
+    usp4_metric_label:"direkt und Partner",
+    usp5_title:"KI dort, wo sie sich <em>rechnet</em>.",
+    usp5_claim:"Ich suche die Abläufe, in denen sich KI lohnt, rechne den Nutzen vor und führe sie mit Ihren Teams ein. Wo es sich lohnt, baue ich sie selbst. Datenschutz (DSGVO) und EU AI Act sind von Anfang an dabei.",
+    usp5_proof:"<strong>AskProAI (01/2025 bis 11/2026):</strong> ein Unternehmen allein mit KI aufgebaut; Sprachagenten haben echte Kundenanrufe angenommen und Termine gebucht. Eigene Agentensysteme für Recherche und Marktbeobachtung laufen täglich.",
+    usp5_metric_label:"als Maßstab",
+    usp1_metric:">4 Mrd. €",
+    usp2_metric:"+34 %",
+    usp3_metric:"Academy",
+    usp4_metric:"B2B · B2C",
+    usp5_metric:"ROI",
+    plan_eyebrow:"So starte ich",
+    plan_headline:"Die ersten <em>90 Tage.</em>",
+    plan1_key:"Tag 1 bis 30",
+    plan1_title:"Verstehen",
+    plan1_text:"Gespräche in den Teams, Abläufe und Zahlen ansehen. Ergebnis: die größten Engpässe bei Conversion, Marge und Durchlaufzeit, priorisiert und mit Verantwortlichen.",
+    plan2_key:"Tag 31 bis 60",
+    plan2_title:"Umbauen",
+    plan2_text:"Die zwei bis drei wichtigsten Engpässe angehen, Kennzahlen je Team und einen festen Wochenrhythmus einführen, Zuständigkeiten klären.",
+    plan3_key:"Tag 61 bis 90",
+    plan3_title:"Übergeben",
+    plan3_text:"Die Teamleitungen steuern ihre Zahlen selbst, die wichtigsten Abläufe sind für den Ausfall getestet, und der Plan für die nächsten Quartale steht.",
+    lead_eyebrow:"Wie ich führe",
+    lead_headline:"Ruhig und verlässlich. Klar und strukturiert.<br><em>Fördert Leute. Fair, aber konsequent.</em>",
+    lead_text:"So beschreiben mich Vorgesetzte, Kollegen und Teams. Ich nehme Menschen mit, auch bei schwierigen Entscheidungen und bei der Einführung von KI. KI soll Menschen zu relevanteren Aufgaben bringen und sie nicht zurücklassen.",
+    usp_sweet_label:"Was ich suche",
     usp_sweet_size_key:"Unternehmensgröße",
-    usp_sweet_size_val:"Scale-ups und Mittelstand, gern auch größere Organisationen mit KI Agenda",
+    usp_sweet_size_val:"Scale-ups und Mittelstand, gern auch größere Organisationen, die wachsen oder KI einführen",
     usp_sweet_model_key:"Geschäftsmodell",
     usp_sweet_model_val:"Vertriebs- und servicegetrieben · PE/VC Portfolios mit klarem Lieferauftrag",
     usp_sweet_format_key:"Format",
-    usp_sweet_format_val:"Festanstellung als COO, Head of AI Operations oder VP Operations · oder Interim Mandat über 3 bis 12 Monate",
+    usp_sweet_format_val:"Festanstellung als COO, Head of Operations, VP Operations oder Head of AI Operations · oder Interim Mandat über 3 bis 12 Monate",
     usp_sweet_loc_key:"Standort",
     usp_sweet_loc_val:"Berlin · DACH Raum · offen für einen Umzug bei passender Rolle",
-    core_h2:"Ihr Team hat KI Ideen. Berater haben eine Roadmap geliefert.<br><em>Im Betrieb ist davon wenig angekommen.</em>",
-    core_stat_label:"Anteil der Aufgaben in Berufen aus Informatik und Mathematik, die Sprachmodelle theoretisch übernehmen könnten, gegenüber den heute tatsächlich abgedeckten (<a href=\"https://www.anthropic.com/research/labor-market-impacts\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit;text-decoration:underline\">Anthropic, März 2026</a>). Meine Erfahrung: Die Lücke ist meist operativ.",
-    core_bridge:"Kein Berater. Eine <em>Führungskraft, die Teams, Prozesse und Technologie zusammenbringt.</em>",
     core_link_track:"Track Record ansehen →",
     core_link_approach:"Arbeitsweise →",
     core_link_why:"Warum jetzt →",
@@ -120,16 +133,20 @@ const T = {
     f1_q:"„Wir haben eine KI Strategie, aber niemand bringt sie in unseren Betrieb.“",
     f1_a:"Ich übersetze KI Potenzial in Abläufe, die Ihre Teams tatsächlich übernehmen, abteilungsübergreifend und nicht im Silo.",
     f2_q:"„Wir wachsen schnell, und der Betrieb kommt nicht hinterher.“",
-    f2_a:"Ich baue das operative Rückgrat: KPIs, Prozesse, Teamstrukturen. Bei CHECK24, FinCompare und DFKP von Grund auf gemacht.",
+    f2_a:"Ich baue das operative Rückgrat: KPIs, Prozesse, Teamstrukturen. Bei CHECK24 und FinCompare von Grund auf aufgebaut, bei DFKP im laufenden Betrieb neu geordnet.",
     f3_q:"„Wir haben KI Lizenzen gekauft, aber niemand kann den Nutzen zeigen.“",
     f3_a:"Ich suche die Abläufe, in denen sich KI lohnt, führe verstreute Werkzeuge in einen Ansatz zusammen und messe den Ertrag. Governance und Datenschutz sind von Anfang an dabei.",
     f4_q:"„Produkt, Entwicklung und Operations bewegen sich, aber nicht gemeinsam.“",
     f4_a:"Ich arbeite an der Schnittstelle und bringe die Bereiche um eine gemeinsame Umsetzung zusammen, nicht nur um gemeinsame Meetings.",
     f5_q:"„Wir brauchen keinen weiteren Berater, sondern jemanden, der mitarbeitet.“",
     f5_a:"Ich werde Teil Ihres Teams. Ich arbeite mit Führung, Entwicklung und Operations zusammen und bleibe, bis die Veränderung hält.",
-    cta_h2:"Wenn KI in Ihrem<br>Betrieb nicht ankommt,<br><em>sprechen wir.</em>",
-    cta_sub:"30 Minuten, kein Pitch. Erzählen Sie mir, wo es hakt, und ich sage Ihnen ehrlich, ob es passt.",
+    cta_h2:"Sie wachsen schneller als Ihre Abläufe?<br><em>Sprechen wir.</em>",
+    cta_sub:"30 Minuten per Video. Sie erzählen, wo es hakt. Ich sage Ihnen, wo ich ansetzen würde und ob es passt.",
     cta_book:"Meeting buchen →",
+    ph_name:"Erika Muster",
+    ph_email:"erika@firma.de",
+    ph_company:"Muster GmbH, Geschäftsführung",
+    ph_message:"Wir suchen …",
     form_name:"Name",
     form_company:"Unternehmen und Rolle",
     form_message:"Worum geht es?",
@@ -139,7 +156,7 @@ const T = {
     form_ok_p:"Ich melde mich innerhalb von 24 Stunden und freue mich auf das Gespräch.",
     footer_cv:"Lebenslauf herunterladen (PDF)",
     footer_1pager:"1-Pager",
-    hero_brief_label:"Was Unternehmen bekommen →",
+    hero_brief_label:"Was Sie bekommen ↓",
     page_cta:"Bereit für ein Gespräch? <em>Zum Kontakt.</em>",
     page_cta_btn:"Gespräch vereinbaren",
     footer_1pager_href:"/was-unternehmen-bekommen.html",
@@ -153,7 +170,8 @@ const T = {
   }
 };
 
-let lang = localStorage.getItem('fsLang') || 'en';
+// German browsers get German unless the visitor has chosen a language.
+let lang = localStorage.getItem('fsLang') || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en');
 
 function setLang(l) {
   lang = l;
@@ -166,6 +184,12 @@ function setLang(l) {
     if (l === 'de' && T.de[k]) el.innerHTML = T.de[k];
     else if (l === 'en' && el._en) el.innerHTML = el._en;
   });
+  renderMetrics();
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.getAttribute('data-i18n-ph');
+    if (el._enPh === undefined) el._enPh = el.placeholder;
+    el.placeholder = (l === 'de' && T.de[k]) ? T.de[k] : el._enPh;
+  });
   document.querySelectorAll('[data-i18n-href]').forEach(el => {
     const k = el.getAttribute('data-i18n-href');
     if (l === 'de' && T.de[k]) el.setAttribute('href', T.de[k]);
@@ -175,14 +199,27 @@ function setLang(l) {
 function toggleLang() { setLang(lang === 'en' ? 'de' : 'en'); }
 
 /* ── Counter animation ── */
-function counter(el, target, pre, suf, dur) {
+// Formats a hero metric for the active language (prefix, suffix, decimal mark).
+function metricText(el, value) {
+  const de = lang === 'de';
+  const pre = (de ? el.dataset.prefixDe : el.dataset.prefix) || '';
+  const suf = (de ? el.dataset.suffixDe : el.dataset.suffix) || '';
+  let num = el.dataset.count.includes('.') ? value.toFixed(1) : String(Math.round(value));
+  if (de) num = num.replace('.', ',');
+  return pre + num + suf;
+}
+function renderMetrics() {
+  document.querySelectorAll('[data-count][data-suffix-de]').forEach(el => {
+    el.querySelector('span').textContent = metricText(el, parseFloat(el.dataset.count));
+  });
+}
+function counter(el, target, dur) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const start = performance.now();
-  const isF = String(target).includes('.');
   (function step(now) {
     const p = Math.min((now - start) / dur, 1);
     const e = 1 - Math.pow(1 - p, 3);
-    el.querySelector('span').textContent = pre + (isF ? (target * e).toFixed(1) : Math.round(target * e)) + suf;
+    el.querySelector('span').textContent = metricText(el, target * e);
     if (p < 1) requestAnimationFrame(step);
   })(performance.now());
 }
@@ -207,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         const el = e.target;
-        counter(el, parseFloat(el.dataset.count), el.dataset.prefix || '', el.dataset.suffix || '', 1400);
+        counter(el, parseFloat(el.dataset.count), 1400);
         cObs.unobserve(el);
       }
     });

@@ -17,7 +17,7 @@ Commit the generated files: GitHub Pages serves the repository as it is.
 - `impressum.html` and `datenschutz.html`: edit the text inside `<main>` in the
   file itself. The build only renews head, header and footer around it.
 - Photo: `/foto.jpg` is a square portrait with all metadata removed. To replace
-  it, keep the name (600 px or larger is better than the current 400 px),
+  it, keep the name (600 px or larger is preferred),
   rebuild and renew the preview images below.
 
 ## `og-image.html` (link preview images)
